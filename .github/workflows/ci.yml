@@ -30,7 +30,7 @@ jobs:
             BASE_URL: http://localhost:8000
             SITE: /tmp/site
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
 
             - uses: shivammathur/setup-php@v2
               with:
@@ -39,7 +39,7 @@ jobs:
                   ini-values: memory_limit=1G
                   coverage: none
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v7
               with:
                   node-version: 24
 
