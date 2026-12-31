@@ -1,0 +1,12 @@
+.mod_feed_reader,
+.module-feed-reader {
+    section {
+        padding-block: var(--space-l);
+        border-top: 1px solid var(--color-line);
+    }
+
+    h2 {
+        font-size: var(--font-size-h3);
+        letter-spacing: -0.02em;
+    }
+}

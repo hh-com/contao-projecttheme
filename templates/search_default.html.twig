@@ -1,0 +1,17 @@
+{#
+    Changes to the core template: h2 instead of h3, because the results follow the h1 of the
+    page, and the image is not a second link without a text.
+#}
+<div class="search_default">
+    {% if hasImage %}
+        {{ include('@Contao/image.html.twig', image|map(v => v)|merge({href: null, imageHref: null}), false) }}
+    {% endif %}
+
+    <h2><a href="{{ href }}">{{ link }}</a></h2>
+
+    {% if context|default %}
+        <p class="context">{{ context|raw }}</p>
+    {% endif %}
+
+    <p class="url">{{ url }}</p>
+</div>

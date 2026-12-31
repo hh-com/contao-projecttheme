@@ -1,0 +1,14 @@
+{# The core only scrolls to the first message. For keyboard and screen reader users the focus has to move, too. #}
+<script{{ attrs().setIfExists('nonce', csp_nonce('script-src')) }}>
+    (() => {
+        const field = document.querySelector('[aria-invalid="true"], fieldset[aria-describedby^="error_"] input:not([type="hidden"])');
+        const message = document.querySelector('p.error:not(:empty), p.confirm, .form-confirmation');
+
+        if (field) {
+            field.focus();
+        } else if (message) {
+            message.tabIndex = -1;
+            message.focus();
+        }
+    })();
+</script>

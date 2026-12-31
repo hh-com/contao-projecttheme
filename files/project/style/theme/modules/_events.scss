@@ -1,0 +1,45 @@
+// Event list, menu and reader
+
+.mod_eventlist {
+    > .header {
+        padding-top: var(--space-m);
+        border-top: 1px solid var(--color-line);
+        font-weight: var(--font-weight-bold);
+
+        &:first-of-type {
+            border-top-color: var(--color-text);
+        }
+
+        + .event {
+            padding-top: var(--space-xs);
+            border-top: 0;
+        }
+    }
+
+    .event {
+        display: flow-root;
+        padding-block: var(--space-m) var(--space-l);
+        border-top: 1px solid var(--color-line);
+    }
+
+    .event h2 {
+        margin-bottom: var(--space-xs);
+        font-size: var(--font-size-h3);
+        letter-spacing: -0.02em;
+    }
+
+    .event h2 a:not(:hover) {
+        text-decoration: none;
+    }
+}
+
+.event :is(.time, .location, .info),
+.event.layout_full > .info {
+    margin-bottom: 0.25rem;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+.event .content-text {
+    margin-top: var(--space-s);
+}

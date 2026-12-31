@@ -1,0 +1,50 @@
+// A list of files: the name on the left, type and size on the right. Also used by the
+// element "downloads" and by the enclosures of news, events, FAQ and newsletters.
+@mixin download-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 var(--space-l);
+    padding-block: var(--space-m);
+    border-bottom: 1px solid var(--color-line);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+
+    .size {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-small);
+        font-weight: 400;
+    }
+
+    &:hover {
+        @include link-underline;
+    }
+}
+
+.content-download {
+    > a {
+        @include download-link;
+
+        border-top: 1px solid var(--color-text);
+    }
+
+    figure {
+        margin-top: var(--space-m);
+    }
+}
+
+.enclosure {
+    margin-top: var(--space-l);
+    padding: 0;
+    border-top: 1px solid var(--color-text);
+    list-style: none;
+}
+
+.download-element {
+    padding: 0;
+
+    a {
+        @include download-link;
+    }
+}

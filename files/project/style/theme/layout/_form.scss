@@ -1,0 +1,183 @@
+// Forms of the form generator and of all modules
+
+label,
+legend {
+    display: block;
+    margin-bottom: 0.375rem;
+    padding: 0;
+    font-size: var(--font-size-control);
+    font-weight: var(--font-weight-medium);
+}
+
+:is(input, select, textarea):is(.text, .select, .multiselect, .textarea, .captcha, .upload) {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6875rem 0.875rem;
+    border: 1px solid var(--color-control-line);
+    border-radius: 0;
+    background-color: var(--color-background);
+    color: var(--color-surface-text);
+    line-height: 1.4;
+
+    &::placeholder {
+        color: var(--color-control-line);
+        opacity: 1;
+    }
+
+    &:focus {
+        border-color: var(--color-surface-text);
+        box-shadow: inset 0 0 0 1px var(--color-surface-text);
+    }
+
+    &.error {
+        border-color: var(--color-error);
+        box-shadow: inset 0 0 0 1px var(--color-error);
+    }
+
+    &:disabled {
+        background-color: var(--color-surface);
+        cursor: not-allowed;
+    }
+}
+
+.select {
+    padding-right: 2.5rem;
+    appearance: none;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="%231b1c1e" stroke-width="1.5"><path d="m4 6 4 4 4-4"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+}
+
+.textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.range {
+    width: 100%;
+    min-height: var(--target-size);
+    accent-color: var(--color-primary);
+}
+
+// Checkboxes and radio buttons
+:is(.checkbox_container, .radio_container) {
+    > span,
+    > fieldset > span {
+        display: flex;
+        align-items: center;
+        gap: var(--space-s);
+        min-height: var(--target-size);
+    }
+
+    > fieldset {
+        margin-top: var(--space-xs);
+    }
+
+    label {
+        margin: 0;
+        padding-block: var(--space-xs);
+        font-weight: inherit;
+    }
+
+    input {
+        flex: none;
+        width: 1.25rem;
+        height: 1.25rem;
+        margin: 0;
+        accent-color: var(--color-primary);
+    }
+}
+
+// Fields of modules and fields without grid settings
+.formbody {
+    .widget + .widget {
+        margin-top: var(--space-l);
+    }
+
+    > .widget + .widget,
+    > .submit_container {
+        margin-top: 0;
+    }
+
+    // A fieldset of the form generator is a row of its own
+    > fieldset:has(> .element) {
+        display: flex;
+        flex: 0 0 100%;
+        flex-flow: row wrap;
+        row-gap: var(--space-row);
+        max-width: 100%;
+        margin-inline: 0;
+    }
+
+    > fieldset > legend {
+        margin-bottom: var(--space-l);
+        font-size: var(--font-size-h3);
+        letter-spacing: -0.02em;
+    }
+}
+
+// ":where" keeps the specificity low, so that the classes of the grid can overwrite it
+:where(.formbody > fieldset:has(> .element)) > * {
+    flex: 0 0 calc(100% - var(--grid-gutter));
+    max-width: calc(100% - var(--grid-gutter));
+    min-width: 0;
+    margin-inline: calc(var(--grid-gutter) / 2);
+}
+
+// The captcha is hidden by a script, so the column must not leave a gap
+.element:has(> .widget-captcha[style*="none"]) {
+    display: none;
+}
+
+// Help texts and messages
+.help,
+.captcha_text {
+    margin: var(--space-xs) 0 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+}
+
+p.error,
+p.tl_error {
+    position: relative;
+    margin: 0 0 var(--space-xs);
+    padding-left: 1.625rem;
+    color: var(--color-error);
+    font-size: var(--font-size-small);
+
+    &::before {
+        content: "!" / "";
+        position: absolute;
+        top: 0.1875rem;
+        left: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        border-radius: 50%;
+        background: var(--color-error);
+        color: var(--color-on-error);
+        font-size: 0.8125rem;
+        font-weight: var(--font-weight-bold);
+        line-height: 1.125rem;
+        text-align: center;
+    }
+}
+
+// The message is below the field. Screen readers read it together with the field.
+:is(.widget, .checkbox_container, .radio_container):has(> p.error) {
+    display: flex;
+    flex-direction: column;
+
+    > p.error {
+        order: 1;
+        margin: var(--space-xs) 0 0;
+    }
+}
+
+p.confirm,
+p.tl_confirm,
+.form-confirmation {
+    padding: var(--space-l);
+    background: var(--color-surface);
+    color: var(--color-surface-text);
+}

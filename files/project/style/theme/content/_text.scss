@@ -1,0 +1,128 @@
+.rte {
+    max-width: var(--text-max-width);
+}
+
+// Text with an image above, below, to the left or to the right
+.content-text.media {
+    display: flex;
+    flex-direction: column;
+
+    img {
+        display: block;
+        width: 100%;
+    }
+
+    figure {
+        margin-bottom: var(--space-l);
+    }
+
+    &:not(.media--below) figure {
+        order: -1;
+    }
+
+    &.media--above figure {
+        margin-bottom: 2.5rem;
+    }
+
+    &.media--below figure {
+        margin: 2.5rem 0 0;
+    }
+
+    // Image and text share the width and are centered vertically
+    @media (min-width: $breakpoint-sm) {
+        &.media--left,
+        &.media--right {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: var(--grid-gutter);
+
+            figure {
+                grid-row: 1 / span 2;
+                margin: 0;
+            }
+
+            > :is(h1, h2, h3, h4, h5, h6) {
+                align-self: end;
+            }
+
+            .rte {
+                grid-row: 1 / span 2;
+                align-self: center;
+            }
+
+            > :is(h1, h2, h3, h4, h5, h6) ~ .rte {
+                grid-row: 2;
+                align-self: start;
+            }
+        }
+
+        &.media--left {
+            > * {
+                grid-column: 2;
+            }
+
+            figure {
+                grid-column: 1;
+            }
+        }
+
+        &.media--right {
+            > * {
+                grid-column: 1;
+            }
+
+            figure {
+                grid-column: 2;
+            }
+        }
+    }
+}
+
+// Card, in the back end: template "card". The whole card is one link.
+.content-text.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+
+    figure {
+        order: -1;
+        margin-bottom: var(--space-l);
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    :is(h2, h3, h4) {
+        margin-bottom: 0.4em;
+        font-size: var(--font-size-h3);
+        letter-spacing: -0.02em;
+
+        a {
+            text-decoration: none;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+            }
+        }
+    }
+
+    .rte {
+        color: var(--color-text-muted);
+
+        // Links in the text stay clickable
+        a {
+            position: relative;
+            z-index: 1;
+        }
+    }
+
+    &:hover :is(h2, h3, h4) a {
+        @include link-underline;
+    }
+}

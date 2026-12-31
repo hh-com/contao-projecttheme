@@ -1,0 +1,21 @@
+# The repository is a complete Contao project after "composer install".
+# Only the files of the theme belong to Git.
+/.env
+/.env.local
+/assets/
+/bin/
+/composer.lock
+/config/reference.php
+/config/schema.json
+/public/
+/system/
+/vendor/
+
+# Add a new database dump with "git add -f", see CLAUDE.md
+/var/
+
+/.github/tests/node_modules/
+/.github/tests/test-results/
+
+/.idea/
+/.vscode/

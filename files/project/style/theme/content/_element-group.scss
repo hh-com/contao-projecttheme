@@ -1,0 +1,6 @@
+// The row and the option "Center vertically" are defined in layout/_grid.scss
+
+// The distance to the headline is not a full row
+.content-element-group > :is(h1, h2, h3, h4, h5, h6) {
+    margin-bottom: calc(var(--space-l) - var(--space-row));
+}

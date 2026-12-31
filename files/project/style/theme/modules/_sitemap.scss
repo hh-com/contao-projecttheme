@@ -1,0 +1,18 @@
+.mod_sitemap {
+    ul {
+        margin-bottom: 0;
+    }
+
+    li {
+        padding-block: 0;
+    }
+
+    :is(a, strong) {
+        display: inline-block;
+        padding-block: 0.375rem;
+    }
+
+    a:not(:hover) {
+        text-decoration: none;
+    }
+}

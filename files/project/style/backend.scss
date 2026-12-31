@@ -1,0 +1,72 @@
+// The grid in the back end: the list of the content elements and form fields shows
+// the same columns as the website. Loaded by the ContaoProjectBundle.
+
+@import "theme/variables";
+@import "theme/layout/grid";
+
+:root {
+    --grid-gutter: 1rem;
+}
+
+// Each element of the list becomes a column. The width is set on the first grid
+// wrapper of its preview, so that nested elements do not change the size of the box.
+$before: ".as-grid > ul > li:has(> .tl_content > .inside > .cte_content > .cte_preview > .element";
+$after: ")";
+
+.as-grid > ul {
+    @include grid-row;
+
+    & {
+        margin-inline: 0;
+    }
+
+    > li {
+        flex: 0 0 calc(100% - var(--grid-gutter));
+        max-width: calc(100% - var(--grid-gutter));
+        min-width: 0;
+        margin-inline: calc(var(--grid-gutter) / 2);
+    }
+}
+
+@include grid-breakpoints($before, $after);
+
+// Narrow columns: long names and wide fields must not stick out
+.as-grid .tl_content .inside {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.cte_preview :is(input, select, textarea) {
+    max-width: 100%;
+}
+
+// Fields of a fieldset are next to each other, so they cannot share one box
+.as-grid .tl_content {
+    &.indent {
+        padding-inline: 0;
+        border-width: 0;
+        background: none;
+    }
+
+    &.wrapper_stop {
+        margin-top: 15px;
+    }
+}
+
+// The outer wrapper fills the box, because the box already has the right width
+.cte_preview > .element {
+    max-width: 100%;
+    margin-inline: 0;
+}
+
+.cte_preview > .element:is(.fullwidth, .fullwidthpadding, .fullwidthbg) {
+    clip-path: none;
+    box-shadow: none;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}

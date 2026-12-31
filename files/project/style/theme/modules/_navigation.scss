@@ -1,0 +1,187 @@
+// Main navigation: template mod_navigation_accessible. The basic styles come from the
+// Contao core, the --nav-* variables are in _variables.scss.
+
+// Dot before the current page
+.navigation-main .level_1 > li > :is(.active, .trail)::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: var(--color-mark);
+    vertical-align: 0.0625rem;
+}
+
+body.nav-is-desktop .navigation-main {
+    .level_1 {
+        gap: 0 0.5rem;
+        margin-right: -1rem;
+
+        > li {
+            display: flex;
+            align-items: center;
+            padding: 0;
+
+            > :is(a, strong) {
+                padding: 0.875rem 1rem;
+                line-height: 1;
+            }
+
+            &.submenu {
+                padding-right: 1.75rem;
+
+                > :is(a, strong) {
+                    padding-right: 0.125rem;
+                }
+            }
+
+            > .btn-toggle-submenu {
+                top: auto;
+                right: 0.375rem;
+            }
+        }
+    }
+
+    :is(a, strong):hover {
+        @include link-underline;
+    }
+
+    .btn-toggle-submenu:focus-visible {
+        outline-offset: 0;
+    }
+
+    // Submenus
+    .level_1 ul {
+        min-width: 13.75rem;
+        padding: 0.75rem 0;
+        border: 1px solid var(--color-line);
+        border-radius: 0;
+        box-shadow: none;
+
+        &::before {
+            display: none;
+        }
+
+        li:not(:last-of-type) {
+            border-bottom: 0;
+        }
+
+        :is(a, strong) {
+            padding: 0.5625rem 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        strong {
+            font-weight: var(--font-weight-medium);
+        }
+    }
+
+    .level_2:not(.bounds-left, .bounds-right) {
+        left: 0;
+        transform: none;
+    }
+
+    // The first entries of level 2 and 3 are on the same line
+    .level_3 {
+        margin-top: calc(-0.75rem - 1px);
+    }
+}
+
+// Mobile: "Menu" and "Close" instead of an icon, and all levels are open
+.nav-burger {
+    min-width: var(--target-size);
+    min-height: var(--target-size);
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: var(--font-weight-medium);
+
+    &:not(.is-active) .nav-burger__close,
+    &.is-active .nav-burger__open {
+        display: none;
+    }
+}
+
+body.nav-is-mobile .navigation-main {
+    // Line below the header, which stays visible above the menu
+    &.is-active::before {
+        border-bottom: 1px solid var(--color-line);
+        background: var(--color-background);
+        backdrop-filter: none;
+    }
+
+    .btn-toggle-submenu {
+        display: none;
+    }
+
+    :is(a, strong) {
+        width: 100%;
+        padding: 0.5rem 0;
+        font-size: 1rem;
+        font-weight: 400;
+    }
+
+    .level_1 > li > :is(a, strong) {
+        padding-block: 1rem;
+        font-size: 1.25rem;
+        font-weight: var(--font-weight-medium);
+    }
+
+    .level_1 ul {
+        display: flex;
+        padding-bottom: 0.75rem;
+
+        li,
+        li.submenu li:first-child,
+        li:first-child {
+            padding: 0;
+            border: 0;
+        }
+    }
+
+    .level_3 {
+        padding-left: 1rem;
+    }
+
+    .level_2 strong.active {
+        font-weight: var(--font-weight-bold);
+    }
+}
+
+// Navigation modules in the content: a list with lines
+:is(#main, #left, #right) :is(.mod_navigation, .mod_customnav, .mod_articlenav) {
+    ul {
+        padding: 0;
+        list-style: none;
+    }
+
+    .level_1 {
+        border-top: 1px solid var(--color-text);
+    }
+
+    li {
+        padding: 0;
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    ul ul {
+        padding-left: var(--space-m);
+        border-top: 1px solid var(--color-line);
+
+        li:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    :is(a, strong) {
+        display: block;
+        padding-block: var(--space-s);
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+    a:hover {
+        @include link-underline;
+    }
+}

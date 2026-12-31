@@ -1,0 +1,30 @@
+@media print {
+    #header .nav-wrapper,
+    #footer nav,
+    .skip-to-content,
+    .mod_breadcrumb,
+    .pagination,
+    .content-toplink,
+    .hide-pr {
+        display: none !important;
+    }
+
+    body {
+        background: none;
+        color: #000;
+    }
+
+    .element {
+        break-inside: avoid;
+    }
+
+    // Closed accordions would be missing on paper
+    .handorgel__content {
+        display: block !important;
+        height: auto !important;
+    }
+
+    .rte a[href^="http"]::after {
+        content: " (" attr(href) ")";
+    }
+}

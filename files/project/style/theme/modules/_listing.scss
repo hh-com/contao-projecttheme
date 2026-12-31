@@ -1,0 +1,14 @@
+// The table itself is styled in content/_table.scss
+
+.listing {
+    .list_search,
+    .list_per_page {
+        max-width: 40rem;
+        margin-bottom: var(--space-l);
+    }
+
+    .single_record .label {
+        width: 30%;
+        font-weight: var(--font-weight-medium);
+    }
+}

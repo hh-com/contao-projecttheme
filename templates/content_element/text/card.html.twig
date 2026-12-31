@@ -1,0 +1,22 @@
+{#
+    Card: image, headline and text. If the image has a link, the headline gets it and the
+    whole card can be clicked. So screen readers only announce one link with a clear text.
+#}
+{% extends '@Contao/content_element/text.html.twig' %}
+
+{% set default_content_layout = false %}
+{% set attributes = attrs(attributes|default).addClass('card') %}
+
+{% block headline_inner %}
+    {%- if image.linkHref|default -%}
+        <a href="{{ image.linkHref }}">{{ headline.text|insert_tag_html }}</a>
+    {%- else -%}
+        {{ parent() }}
+    {%- endif -%}
+{% endblock %}
+
+{% block text_media %}
+    {% if image %}
+        <figure>{% with {figure: image} %}{{ block('picture_component') }}{% endwith %}</figure>
+    {% endif %}
+{% endblock %}

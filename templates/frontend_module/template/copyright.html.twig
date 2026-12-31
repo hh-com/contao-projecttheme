@@ -1,0 +1,6 @@
+{# Copyright in the footer. Set the key "company" in the module settings. #}
+{% extends '@Contao/frontend_module/template.html.twig' %}
+
+{% block wrapper %}
+    <p class="footer-copyright">© {{ 'now'|date('Y') }} {{ keys.company|default }}</p>
+{% endblock %}

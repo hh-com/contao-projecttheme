@@ -1,0 +1,15 @@
+{# Adds the formats of the theme to the text editor #}
+{% trans_default_domain 'theme' %}
+{% extends '@Contao/be_tinyMCE.html.twig' %}
+
+{% block custom %}
+    {{ parent() }}
+    style_formats: [
+        { title: '{{ 'editor.lead'|trans|e('js') }}', block: 'p', classes: 'lead' },
+    ],
+    style_formats_merge: true,
+{% endblock %}
+
+{% block toolbar %}
+    toolbar: 'link unlink | image | styles | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | code',
+{% endblock %}

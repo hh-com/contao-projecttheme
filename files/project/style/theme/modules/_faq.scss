@@ -1,0 +1,42 @@
+// FAQ list, page and reader
+
+.mod_faqlist {
+    ul {
+        padding: 0;
+        border-top: 1px solid var(--color-text);
+        list-style: none;
+    }
+
+    li {
+        padding: 0;
+        border-bottom: 1px solid var(--color-line);
+    }
+
+    li a {
+        display: block;
+        padding-block: var(--space-m);
+        font-weight: var(--font-weight-medium);
+
+        &:not(:hover) {
+            text-decoration: none;
+        }
+    }
+}
+
+.mod_faqpage section {
+    padding-block: var(--space-l);
+    border-top: 1px solid var(--color-line);
+}
+
+.mod_faqpage,
+.mod_faqreader {
+    .content-text {
+        max-width: var(--text-max-width);
+    }
+
+    .info {
+        margin-top: var(--space-m);
+        color: var(--color-text-muted);
+        font-size: var(--font-size-small);
+    }
+}

@@ -1,0 +1,138 @@
+// Grid with 12 columns for content elements and form fields. Every column takes the full
+// width below 600 pixels.
+//
+// backend.scss uses the same mixins for the preview in the back end. The class names
+// are built in the ContaoProjectBundle (GridClasses.php).
+
+@mixin grid-row {
+    display: flex;
+    flex-flow: row wrap;
+    margin-inline: calc(var(--grid-gutter) / -2);
+
+    // Everything without grid settings takes the full width
+    > * {
+        flex: 0 0 calc(100% - var(--grid-gutter));
+        max-width: calc(100% - var(--grid-gutter));
+        min-width: 0;
+        margin-inline: calc(var(--grid-gutter) / 2);
+    }
+}
+
+@mixin grid-column($columns) {
+    flex: 0 0 calc(100% * #{$columns} / #{$grid-columns} - var(--grid-gutter));
+    max-width: calc(100% * #{$columns} / #{$grid-columns} - var(--grid-gutter));
+}
+
+// The classes for one breakpoint. $before and $after wrap the class name in a longer
+// selector.
+@mixin grid-classes($suffix: "", $before: "", $after: "") {
+    // Automatic: take the remaining width
+    #{$before}.col#{$suffix}#{$after} {
+        flex: 1 1 0;
+        max-width: 100%;
+    }
+
+    @for $i from 1 through $grid-columns {
+        #{$before}.col-#{$i}#{$suffix}#{$after} {
+            @include grid-column($i);
+        }
+    }
+
+    @for $i from 0 through $grid-columns {
+        #{$before}.offset-left-#{$i}#{$suffix}#{$after} {
+            margin-left: calc(100% * #{$i} / #{$grid-columns} + var(--grid-gutter) / 2);
+        }
+
+        #{$before}.offset-right-#{$i}#{$suffix}#{$after} {
+            margin-right: calc(100% * #{$i} / #{$grid-columns} + var(--grid-gutter) / 2);
+        }
+    }
+}
+
+@mixin grid-breakpoints($before: "", $after: "") {
+    @media (min-width: $breakpoint-sm) {
+        @include grid-classes("", $before, $after);
+    }
+
+    @media (min-width: $breakpoint-md) {
+        @include grid-classes("-md", $before, $after);
+    }
+
+    @media (min-width: $breakpoint-lg) {
+        @include grid-classes("-lg", $before, $after);
+    }
+}
+
+// Rows
+.mod_article,
+.layout_full,
+.content-element-group,
+.handorgel__content__inner,
+.formbody {
+    row-gap: var(--space-row);
+
+    @include grid-row;
+}
+
+.mod_article,
+.layout_full {
+    row-gap: var(--space-element);
+}
+
+// Columns
+@include grid-breakpoints(".element");
+
+.element {
+    display: flow-root;
+
+    &[class*="bgcolor"] {
+        padding: var(--space-box);
+    }
+
+    // Center the elements of a group vertically
+    &.is-vertical-align > .content-element-group {
+        align-items: center;
+    }
+
+    // Full screen width
+    &.fullwidth,
+    &.fullwidthpadding {
+        flex: 0 0 100vw;
+        max-width: 100vw;
+        margin-inline: calc(50% - 50vw);
+    }
+
+    &.fullwidthpadding {
+        padding-inline: var(--page-padding);
+    }
+
+    // Only the background color takes the full width, the content stays in the grid
+    &.fullwidthbg {
+        padding: var(--space-section) 0;
+        box-shadow: 0 0 0 100vmax var(--element-background, transparent);
+        clip-path: inset(0 -100vmax);
+    }
+
+    // Distance to the next row
+    &:not(:last-child) {
+        &.bottomspace0 {
+            margin-bottom: calc(var(--space-element) * -1);
+        }
+
+        &.bottomspaceMin {
+            margin-bottom: calc(var(--space-element) * -0.5);
+        }
+
+        &.bottomspace1-5x {
+            margin-bottom: calc(var(--space-element) * 0.5);
+        }
+
+        &.bottomspace2x {
+            margin-bottom: var(--space-element);
+        }
+    }
+
+    &.is-paddingless {
+        padding: 0;
+    }
+}

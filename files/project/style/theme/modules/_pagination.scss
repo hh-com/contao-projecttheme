@@ -1,0 +1,46 @@
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    margin-top: var(--space-xl);
+    font-size: 1rem;
+
+    > p {
+        margin: 0;
+        color: var(--color-text-muted);
+    }
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        padding: 0;
+    }
+
+    :is(li > a, li > strong, li > span) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: var(--target-size);
+        min-height: var(--target-size);
+        padding-inline: var(--space-s);
+        font-weight: var(--font-weight-medium);
+        text-decoration: none;
+    }
+
+    li > a:hover {
+        @include link-underline;
+    }
+
+    :is(li > strong, li > .active) {
+        background: var(--color-primary);
+        color: var(--color-on-primary);
+    }
+}

@@ -1,0 +1,66 @@
+{#
+    Opens images with the option "Full-size view" in a dialog. The native <dialog> element
+    keeps the focus inside, closes with the Escape key and returns the focus to the image.
+#}
+{% trans_default_domain 'theme' %}
+
+<dialog class="lightbox" aria-label="{{ 'lightbox.title'|trans }}">
+    <form method="dialog">
+        <button class="lightbox__close" aria-label="{{ 'lightbox.close'|trans }}"></button>
+    </form>
+    <figure aria-live="polite"></figure>
+    <button type="button" class="lightbox__previous" aria-label="{{ 'lightbox.previous'|trans }}"></button>
+    <button type="button" class="lightbox__next" aria-label="{{ 'lightbox.next'|trans }}"></button>
+</dialog>
+
+<script{{ attrs().setIfExists('nonce', csp_nonce('script-src')) }}>
+    (() => {
+        const dialog = document.querySelector('.lightbox');
+        const figure = dialog.querySelector('figure');
+        const previous = dialog.querySelector('.lightbox__previous');
+        const next = dialog.querySelector('.lightbox__next');
+        const links = [...document.querySelectorAll('a[data-lightbox]')];
+        let group = [];
+        let index = 0;
+
+        const show = position => {
+            index = (position + group.length) % group.length;
+
+            const image = new Image();
+            image.src = group[index].href;
+            image.alt = group[index].querySelector('img')?.alt ?? '';
+            figure.replaceChildren(image);
+
+            const caption = group[index].closest('figure')?.querySelector('figcaption');
+
+            if (caption) {
+                figure.append(caption.cloneNode(true));
+            }
+        };
+
+        links.forEach(link => link.addEventListener('click', event => {
+            event.preventDefault();
+
+            // Images with the same value belong together
+            group = links.filter(other => other.dataset.lightbox === link.dataset.lightbox);
+            previous.hidden = next.hidden = group.length < 2;
+
+            show(group.indexOf(link));
+            dialog.showModal();
+        }));
+
+        previous.addEventListener('click', () => show(index - 1));
+        next.addEventListener('click', () => show(index + 1));
+
+        dialog.addEventListener('keydown', event => {
+            if ('ArrowLeft' === event.key) {
+                show(index - 1);
+            } else if ('ArrowRight' === event.key) {
+                show(index + 1);
+            }
+        });
+
+        // Close with a click next to the image
+        dialog.addEventListener('click', event => event.target === dialog && dialog.close());
+    })();
+</script>

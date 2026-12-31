@@ -1,0 +1,9 @@
+{# A wide table scrolls. The keyboard can only scroll it if it can receive the focus. #}
+{% trans_default_domain 'theme' %}
+{% extends '@Contao/content_element/table.html.twig' %}
+
+{% set attributes = attrs(attributes|default)
+    .set('role', 'region')
+    .set('tabindex', '0')
+    .set('aria-label', headline.text|default(caption|default('table.label'|trans))|striptags)
+%}

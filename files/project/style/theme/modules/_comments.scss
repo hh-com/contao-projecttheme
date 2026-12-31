@@ -1,0 +1,26 @@
+.comment_default {
+    padding-block: var(--space-l);
+    border-top: 1px solid var(--color-line);
+
+    .info {
+        margin-bottom: var(--space-xs);
+        color: var(--color-text-muted);
+        font-size: var(--font-size-small);
+    }
+
+    .comment {
+        max-width: var(--text-max-width);
+    }
+
+    .reply {
+        margin-top: var(--space-m);
+        padding-left: var(--space-l);
+        border-left: 2px solid var(--color-mark);
+    }
+}
+
+.ce_comments .form,
+.content-comments .form {
+    max-width: var(--text-max-width);
+    margin-top: var(--space-xl);
+}

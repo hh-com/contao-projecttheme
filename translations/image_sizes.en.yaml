@@ -1,0 +1,22 @@
+header_large: Header image, large
+header_medium: Header image, medium
+header_small: Header image, small
+landscape_1200x675: Landscape
+landscape_1000x563: Landscape
+landscape_780x439: Landscape
+landscape_800x600: 'Landscape 4:3'
+square_1200x1200: Square
+square_1000x1000: Square
+square_800x800: Square
+square_600x600: Square
+square_400x400: Square
+square_300x300: Square
+portrait_675x1200: Portrait
+portrait_563x1000: Portrait
+portrait_450x800: Portrait
+thumb_400: Thumbnail
+thumb_300: Thumbnail
+thumb_150: Thumbnail
+thumb_100: Thumbnail
+thumb_70: Thumbnail
+thumb_40: Thumbnail

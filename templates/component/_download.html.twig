@@ -1,0 +1,6 @@
+{# Adds the type and the size of the file #}
+{% use '@Contao/component/_download.html.twig' %}
+
+{% block download_link_inner %}
+    {{- parent() }} <span class="size">{{ download.file.extension(true)|upper }}, {{ download.file.fileSize|format_bytes }}</span>
+{%- endblock %}

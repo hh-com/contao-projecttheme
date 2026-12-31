@@ -1,0 +1,8 @@
+{# Logo with a link to the home page. Set the key "name" in the module settings. #}
+{% extends '@Contao/frontend_module/template.html.twig' %}
+
+{% block content %}
+    <a href="{{ insert_tag('env::url') }}/" class="logo">
+        <img src="{{ asset('files/project/images/logo.svg') }}" alt="{{ keys.name|default('Logo') }}" width="126" height="32">
+    </a>
+{% endblock %}

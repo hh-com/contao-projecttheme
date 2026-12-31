@@ -1,0 +1,86 @@
+// Basic styles and script: contao-components/swiper
+// The controls below the slides come from the template content_element/swiper.html.twig
+
+.content-swiper {
+    .swiper {
+        --swiper-theme-color: var(--color-mark);
+        --swiper-pagination-bullet-size: 0.625rem;
+        --swiper-pagination-bullet-horizontal-gap: 0;
+        --swiper-pagination-bullet-inactive-color: transparent;
+        --swiper-pagination-bullet-inactive-opacity: 1;
+    }
+
+    .swiper-slide {
+        display: grid;
+        height: auto;
+
+        // Every slide is a column of its own
+        > .element {
+            max-width: 100%;
+            margin: 0;
+        }
+
+        // Slides with text and a background color
+        > .element[class*="bgcolor"] {
+            align-content: center;
+            padding: clamp(1.5rem, 6vw, 5rem);
+        }
+
+        img {
+            width: 100%;
+        }
+    }
+
+    .slider-control {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-m);
+        margin-top: var(--space-xs);
+    }
+
+    :is(.swiper-button-prev, .swiper-button-next) {
+        position: static;
+        width: auto;
+        height: auto;
+        min-height: var(--target-size);
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-size: 1rem;
+        font-weight: var(--font-weight-medium);
+        cursor: pointer;
+
+        &:hover {
+            @include link-underline;
+        }
+    }
+
+    .swiper-pagination {
+        position: static;
+        display: flex;
+        width: auto;
+    }
+
+    // The dot is small, but the area for the finger is not
+    .swiper-pagination-bullet {
+        box-sizing: content-box;
+        margin: 0;
+        padding: 0.4375rem;
+        background-clip: content-box;
+        background-image: radial-gradient(circle, transparent calc(0.3125rem - 1.5px), var(--color-control-line) calc(0.3125rem - 1.5px) 0.3125rem, transparent 0.3125rem);
+        border-radius: 0;
+    }
+
+    .swiper-pagination-bullet-active {
+        background-color: transparent;
+        background-image: radial-gradient(circle, var(--color-mark) 0.3125rem, transparent 0.3125rem);
+    }
+
+    // The outline would be cut off at the edge of the slider
+    :focus-visible {
+        outline-offset: -2px;
+    }
+}

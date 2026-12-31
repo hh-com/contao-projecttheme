@@ -1,0 +1,10 @@
+.content-image img {
+    display: block;
+    width: 100%;
+}
+
+// Banner: an image with full screen width
+.element.fullwidth > .content-image img {
+    height: var(--banner-height);
+    object-fit: cover;
+}

@@ -1,0 +1,22 @@
+skip_to_content: Skip to the content
+navigation:
+    open: Menu
+    close: Close
+slider:
+    previous_short: Back
+    next_short: Next
+    previous: Back to the previous slide
+    next: Next slide
+    first: This is the first slide
+    last: This is the last slide
+    go_to: Go to slide {{index}}
+    label: Slide {{index}} of {{slidesLength}}
+lightbox:
+    title: Full-size view
+    close: Close the full-size view
+    previous: Previous image
+    next: Next image
+table:
+    label: Table
+editor:
+    lead: Introduction

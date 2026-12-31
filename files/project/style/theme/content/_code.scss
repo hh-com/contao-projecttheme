@@ -1,0 +1,14 @@
+.content-code {
+    pre {
+        margin: 0;
+        padding: var(--space-l);
+        background: var(--color-surface);
+        color: var(--color-surface-text);
+        white-space: pre-wrap;
+    }
+
+    code.hljs {
+        padding: 0;
+        background: none;
+    }
+}

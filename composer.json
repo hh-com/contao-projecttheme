@@ -1,0 +1,46 @@
+{
+    "name": "hh-com/contao-projecttheme",
+    "type": "contao-theme",
+    "description": "Accessible starter theme for Contao 6 with a 12-column grid for content elements and form fields",
+    "version": "1.0.0",
+    "license": "CC-BY-SA-4.0",
+    "authors": [
+        {
+            "name": "Harald Huber",
+            "homepage": "https://github.com/hh-com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/hh-com/contao-projecttheme/issues",
+        "source": "https://github.com/hh-com/contao-projecttheme"
+    },
+    "require": {
+        "contao/calendar-bundle": "6.0.*",
+        "contao/comments-bundle": "6.0.*",
+        "contao/conflicts": "@dev",
+        "contao/faq-bundle": "6.0.*",
+        "contao/listing-bundle": "6.0.*",
+        "contao/manager-bundle": "6.0.*",
+        "contao/news-bundle": "6.0.*",
+        "contao/newsletter-bundle": "6.0.*",
+        "hh-com/contao-projectbundle": "^2.0"
+    },
+    "extra": {
+        "contao-component-dir": "assets"
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": true,
+            "contao/manager-plugin": true,
+            "php-http/discovery": true
+        }
+    },
+    "scripts": {
+        "post-install-cmd": [
+            "@php vendor/bin/contao-setup"
+        ],
+        "post-update-cmd": [
+            "@php vendor/bin/contao-setup"
+        ]
+    }
+}

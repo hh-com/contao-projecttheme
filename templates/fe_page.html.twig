@@ -1,0 +1,22 @@
+{% trans_default_domain 'theme' %}
+{% extends '@Contao/fe_page.html.twig' %}
+{% use '@Contao/component/_figure.html.twig' %}
+
+{% block body %}
+    <a href="{{ app.request.requestUri }}#main" class="skip-to-content">{{ 'skip_to_content'|trans }}</a>
+
+    {{ parent() }}
+{% endblock %}
+
+{% block header %}
+    {{ parent() }}
+
+    {# Header image, selected in the page settings #}
+    {% if contao.page.headerImage|default %}
+        <div class="header-image">
+            {% with {figure: figure(contao.page.headerImage, contao.page.headerImageSize|default('_header_small'))} %}
+                {{ block('figure_component') }}
+            {% endwith %}
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+.content-gallery {
+    --gallery-columns: 2;
+
+    ul {
+        display: grid;
+        grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
+        gap: var(--space-m);
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        padding: 0;
+    }
+
+    img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+}
+
+// Images per row, as selected in the back end
+@media (min-width: $breakpoint-sm) {
+    @for $i from 1 through 12 {
+        .content-gallery--cols-#{$i} {
+            --gallery-columns: #{$i};
+        }
+    }
+}

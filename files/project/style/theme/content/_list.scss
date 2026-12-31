@@ -1,0 +1,5 @@
+// Lists in general: layout/_typography.scss
+
+.content-list ol > li::marker {
+    font-weight: var(--font-weight-medium);
+}

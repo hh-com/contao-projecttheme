@@ -1,0 +1,33 @@
+{# Controls below the slides, with text instead of icons and translated labels #}
+{% trans_default_domain 'theme' %}
+{% extends '@Contao/content_element/swiper.html.twig' %}
+
+{% block controls %}
+    {% if not as_editor_view %}
+        <div class="slider-control">
+            <button type="button" class="swiper-button-prev">{{ 'slider.previous_short'|trans }}</button>
+            <div class="swiper-pagination"></div>
+            <button type="button" class="swiper-button-next">{{ 'slider.next_short'|trans }}</button>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block init_options %}
+    pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+    },
+    navigation: {
+        prevEl: '.swiper-button-prev',
+        nextEl: '.swiper-button-next',
+        addIcons: false,
+    },
+    a11y: {
+        prevSlideMessage: '{{ 'slider.previous'|trans|e('js') }}',
+        nextSlideMessage: '{{ 'slider.next'|trans|e('js') }}',
+        firstSlideMessage: '{{ 'slider.first'|trans|e('js') }}',
+        lastSlideMessage: '{{ 'slider.last'|trans|e('js') }}',
+        paginationBulletMessage: '{{ 'slider.go_to'|trans|e('js') }}',
+        slideLabelMessage: '{{ 'slider.label'|trans|e('js') }}',
+    },
+{% endblock %}

@@ -1,0 +1,22 @@
+skip_to_content: Zum Inhalt springen
+navigation:
+    open: Menü
+    close: Schließen
+slider:
+    previous_short: Zurück
+    next_short: Weiter
+    previous: Zurück zur vorherigen Folie
+    next: Weiter zur nächsten Folie
+    first: Das ist die erste Folie
+    last: Das ist die letzte Folie
+    go_to: Zu Folie {{index}} wechseln
+    label: Folie {{index}} von {{slidesLength}}
+lightbox:
+    title: Großansicht
+    close: Großansicht schließen
+    previous: Vorheriges Bild
+    next: Nächstes Bild
+table:
+    label: Tabelle
+editor:
+    lead: Einleitung

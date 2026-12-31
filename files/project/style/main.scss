@@ -1,0 +1,65 @@
+// Front end styles. This file only contains imports, all styles are in theme/.
+
+@import "theme/variables";
+
+// Layout
+@import "theme/layout/reset";
+@import "theme/layout/fonts";
+@import "theme/layout/base";
+@import "theme/layout/typography";
+@import "theme/layout/grid";
+@import "theme/layout/article";
+@import "theme/layout/header";
+@import "theme/layout/footer";
+@import "theme/layout/button";
+@import "theme/layout/form";
+@import "theme/layout/lightbox";
+@import "theme/layout/util";
+
+// Content elements: one file per element
+@import "theme/content/accordion";
+@import "theme/content/change-password";
+@import "theme/content/close-account";
+@import "theme/content/code";
+@import "theme/content/description-list";
+@import "theme/content/download";
+@import "theme/content/downloads";
+@import "theme/content/element-group";
+@import "theme/content/gallery";
+@import "theme/content/headline";
+@import "theme/content/hyperlink";
+@import "theme/content/image";
+@import "theme/content/list";
+@import "theme/content/login";
+@import "theme/content/manage-passkeys";
+@import "theme/content/markdown";
+@import "theme/content/player";
+@import "theme/content/swiper";
+@import "theme/content/table";
+@import "theme/content/teaser";
+@import "theme/content/text";
+@import "theme/content/toplink";
+@import "theme/content/two-factor";
+@import "theme/content/vimeo";
+@import "theme/content/youtube";
+
+// Modules: one file per group
+@import "theme/modules/navigation";
+@import "theme/modules/breadcrumb";
+@import "theme/modules/booknav";
+@import "theme/modules/sitemap";
+@import "theme/modules/search";
+@import "theme/modules/news";
+@import "theme/modules/events";
+@import "theme/modules/calendar";
+@import "theme/modules/faq";
+@import "theme/modules/newsletter";
+@import "theme/modules/login";
+@import "theme/modules/comments";
+@import "theme/modules/listing";
+@import "theme/modules/feed-reader";
+@import "theme/modules/pagination";
+
+// Print styles and project-specific adjustments come last
+@import "theme/layout/print";
+@import "custom";

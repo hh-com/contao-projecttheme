@@ -1,0 +1,84 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    install:
+        name: Install and test
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        services:
+            database:
+                image: mariadb:11.4
+                env:
+                    MARIADB_ROOT_PASSWORD: root
+                    MARIADB_DATABASE: contao
+                ports: ['3306:3306']
+                options: >-
+                    --health-cmd="healthcheck.sh --connect --innodb_initialized"
+                    --health-interval=5s
+                    --health-retries=20
+        env:
+            DATABASE_URL: mysql://root:root@127.0.0.1:3306/contao
+            BASE_URL: http://localhost:8000
+            SITE: /tmp/site
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  extensions: dom, exif, gd, intl, pdo_mysql, zip
+                  ini-values: memory_limit=1G
+                  coverage: none
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+
+            - name: Check that there is exactly one database dump
+              run: test "$(git ls-files 'var/backups/*.sql' | wc -l)" -eq 1
+
+            - name: Install the package as the Contao Manager does
+              run: |
+                  mkdir "$SITE"
+                  git archive HEAD | tar -x -C "$SITE"
+                  composer install --working-dir="$SITE" --no-interaction --no-progress
+
+            - name: Import the database
+              working-directory: /tmp/site
+              run: |
+                  vendor/bin/contao-console contao:backup:restore --no-interaction
+                  vendor/bin/contao-console contao:migrate --no-interaction --no-backup
+
+            - name: Check the templates and configuration
+              working-directory: /tmp/site
+              run: |
+                  vendor/bin/contao-console lint:twig templates
+                  vendor/bin/contao-console lint:yaml config translations
+
+            - name: Start the web server
+              working-directory: /tmp/site
+              env:
+                  PHP_CLI_SERVER_WORKERS: 4
+              run: |
+                  vendor/bin/contao-console dbal:run-sql "UPDATE tl_page SET useSSL=0"
+                  php -S localhost:8000 -t public "$GITHUB_WORKSPACE/.github/tests/router.php" > /tmp/server.log 2>&1 &
+                  curl --fail --silent --output /dev/null --retry 10 --retry-connrefused --retry-delay 1 "$BASE_URL"
+
+            - name: Test the website
+              working-directory: .github/tests
+              run: |
+                  npm install --no-audit --no-fund
+                  npm test
+
+            - name: Show the logs
+              if: failure()
+              run: tail -n 100 /tmp/server.log /tmp/site/var/logs/*.log || true

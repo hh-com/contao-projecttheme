@@ -1,0 +1,22 @@
+{#
+    Logo and address in the footer. Set the keys in the module settings: company, street,
+    city, phone, email
+#}
+{% extends '@Contao/frontend_module/template.html.twig' %}
+
+{% set attributes = attrs(attributes|default).addClass('footer-address') %}
+
+{% block content %}
+    {# The name is part of the address, so the logo does not need an alternative text #}
+    <div class="logo">
+        <img src="{{ asset('files/project/images/logo.svg') }}" alt="" width="126" height="32">
+    </div>
+
+    <address>
+        {% if keys.company|default %}{{ keys.company }}<br>{% endif %}
+        {% if keys.street|default %}{{ keys.street }}<br>{% endif %}
+        {% if keys.city|default %}{{ keys.city }}<br>{% endif %}
+        {% if keys.phone|default %}<a href="tel:{{ keys.phone|replace({' ': '', '/': '', '-': ''}) }}">{{ keys.phone }}</a><br>{% endif %}
+        {% if keys.email|default %}{{ insert_tag('email::' ~ keys.email)|raw }}{% endif %}
+    </address>
+{% endblock %}

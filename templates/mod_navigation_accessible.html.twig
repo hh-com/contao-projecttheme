@@ -1,0 +1,16 @@
+{#
+    Changes to the core template:
+    - The link "Skip to the content" in fe_page.html.twig replaces the skip link
+    - The button for the mobile menu shows a text instead of an icon
+#}
+{% trans_default_domain 'theme' %}
+{% extends '@Contao/mod_navigation_accessible.html.twig' %}
+
+{% block toggle %}
+    <button type="button" class="nav-burger" aria-expanded="false">
+        <span class="nav-burger__open">{{ 'navigation.open'|trans }}</span>
+        <span class="nav-burger__close">{{ 'navigation.close'|trans }}</span>
+    </button>
+{% endblock %}
+
+{% block skip_link %}{% endblock %}

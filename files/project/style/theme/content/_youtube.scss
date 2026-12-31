@@ -1,0 +1,5 @@
+// The splash screen is defined in layout/_util.scss: the video only loads after a click
+
+.content-youtube {
+    @include video-splash-screen;
+}

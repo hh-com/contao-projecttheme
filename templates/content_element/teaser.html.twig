@@ -1,0 +1,4 @@
+{# The core uses h1, but there is already an h1 on the page #}
+{% extends '@Contao/content_element/teaser.html.twig' %}
+
+{% set teaser_headline = {tag_name: 'h2', text: article.title} %}

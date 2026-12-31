@@ -1,0 +1,36 @@
+.mod_breadcrumb {
+    padding-block: var(--space-element) var(--space-xl);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-small);
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 0;
+        list-style: none;
+    }
+
+    li {
+        padding: 0;
+    }
+
+    li + li::before {
+        content: "/" / "";
+        margin-inline: var(--space-xs);
+    }
+
+    :is(a, strong) {
+        display: inline-block;
+        padding-block: 0.25rem;
+        font-weight: 400;
+    }
+
+    a:not(:hover) {
+        text-decoration: none;
+    }
+}
+
+// The breadcrumb is useless on the home page
+.home .mod_breadcrumb {
+    display: none;
+}

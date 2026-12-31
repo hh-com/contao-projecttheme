@@ -1,0 +1,17 @@
+// Login and member account
+
+.mod_login,
+.mod_lostPassword,
+.mod_changePassword,
+.mod_closeAccount,
+.mod_two_factor,
+.mod_registration,
+.mod_personalData {
+    max-width: 30rem;
+}
+
+.submit_container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+}

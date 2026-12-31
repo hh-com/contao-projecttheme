@@ -1,0 +1,18 @@
+// The templates of this element in the back end: button, button_outline, large
+
+.content-hyperlink {
+    > a:not(.button, .link-large) {
+        display: inline-block;
+        padding-block: var(--space-xs);
+    }
+
+    .link-large {
+        font-size: var(--font-size-large);
+        font-weight: var(--font-weight-medium);
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        text-decoration-thickness: 0.05em;
+        text-underline-offset: 0.16em;
+    }
+}
